@@ -413,3 +413,8 @@ button.lnk { font-size: inherit; line-height: inherit; }
 }
 .sv--reel .sv__hero { padding-top: 14vh; }
 @media (max-width: 767px) { .sv__reel { width: calc(100% - 2 * var(--gut)); } .sv--reel .sv__hero { padding-top: 10vh; } }
+/* no-GL fallback for the soft reel edges */
+.no-gl .sv__reel .m-in {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}

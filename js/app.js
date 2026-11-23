@@ -573,7 +573,7 @@
       this.el.setAttribute('aria-label', label);
       this.el.innerHTML = `
         <article class="sv${s.reel ? ' sv--reel' : ''}">
-          ${s.reel ? `<figure class="sv__reel from-b" data-rv-media data-gl-clip><div class="m-in"><video data-gl="video" src="${s.reel.src}" poster="${s.reel.poster}" muted loop playsinline autoplay preload="auto" aria-label="${esc(label)} showreel"></video></div></figure>` : ''}
+          ${s.reel ? `<figure class="sv__reel from-b" data-rv-media data-gl-clip data-gl-feather="0.07"><div class="m-in"><video data-gl="video" src="${s.reel.src}" poster="${s.reel.poster}" muted loop playsinline autoplay preload="auto" aria-label="${esc(label)} showreel"></video></div></figure>` : ''}
           <header class="sv__hero">
             <div class="lbl" data-rv>${ln('(' + pad2(n) + ') ' + label)}</div>
             <h1 class="sv__head" data-split data-rv>${esc(t(s.head))}</h1>

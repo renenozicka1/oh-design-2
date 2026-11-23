@@ -404,3 +404,12 @@ button.lnk { font-size: inherit; line-height: inherit; }
 
 /* back arrow in place of the mark on project pages */
 .brand.is-back { aspect-ratio: 96 / 104; width: clamp(24px, 2.6vw, 40px); }
+
+/* showreel at the top of a service page — fills most of the first screen */
+.sv__reel {
+  --top: calc(var(--gut) + var(--mh0) + 2.2vh);
+  width: min(calc(100% - 2 * var(--gut)), calc((100vh - var(--top) - 7vh) * 16 / 9));
+  aspect-ratio: 16 / 9; margin: var(--top) auto 0;
+}
+.sv--reel .sv__hero { padding-top: 14vh; }
+@media (max-width: 767px) { .sv__reel { width: calc(100% - 2 * var(--gut)); } .sv--reel .sv__hero { padding-top: 10vh; } }

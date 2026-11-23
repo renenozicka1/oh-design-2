@@ -96,6 +96,8 @@ OH.SERVICES = {
     ]
   },
   'motion-design': {
+    /* showreel shown big at the top of the page, muted + looping */
+    reel: { src: 'img/reel/reel.mp4', poster: 'img/reel/reel-poster.jpg' },
     head: { en: 'Motion that makes people stop scrolling.', cs: 'Pohyb, u kterého lidé přestanou scrollovat.' },
     intro: {
       en: 'Animated logos, reels, short videos and explainers that carry your brand into the feed — made to be watched, not skipped.',

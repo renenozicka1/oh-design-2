@@ -563,6 +563,15 @@
      ========================================================= */
   const service = Object.assign({}, scrollPage, {
     el: $('[data-page="service"]'),
+    layout() {
+      scrollPage.layout.call(this);
+      /* soft reel edges on desktop only — on phones it runs sharp to the screen edges */
+      const reel = $('.sv__reel', this.el);
+      if (reel) {
+        if (innerWidth < 768) reel.removeAttribute('data-gl-feather');
+        else reel.setAttribute('data-gl-feather', '0.07');
+      }
+    },
     render(route) {
       const cat = route.cat;
       const s = SV[cat];

@@ -418,3 +418,6 @@ button.lnk { font-size: inherit; line-height: inherit; }
   -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
   -webkit-mask-composite: source-in; mask-composite: intersect;
 }
+/* service pages: no labels above the headline / the work grid */
+.sv__head { margin-top: 0; }
+.sec--wide > .cards { grid-column: 1 / -1; }

@@ -575,7 +575,6 @@
         <article class="sv${s.reel ? ' sv--reel' : ''}">
           ${s.reel ? `<figure class="sv__reel from-b" data-rv-media data-gl-clip data-gl-feather="0.07"><div class="m-in"><video data-gl="video" src="${s.reel.src}" poster="${s.reel.poster}" muted loop playsinline autoplay preload="auto" aria-label="${esc(label)} showreel"></video></div></figure>` : ''}
           <header class="sv__hero">
-            <div class="lbl" data-rv>${ln('(' + pad2(n) + ') ' + label)}</div>
             <h1 class="sv__head" data-split data-rv>${esc(t(s.head))}</h1>
             <div class="sv__row">
               <p class="sv__intro" data-split data-rv>${esc(t(s.intro))}</p>
@@ -589,7 +588,6 @@
 
           ${work.length ? `
           <section class="sec sec--wide" data-anchor="work">
-            <div class="lbl" data-rv>${ln(t(UI.selected) + ' (' + pad2(work.length) + ')')}</div>
             <div class="cards">
               ${work.map((p, i) => `
               <a class="card" href="#/work/${p.slug}" data-cursor="${esc(t(UI.view))}">

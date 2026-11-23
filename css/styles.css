@@ -421,3 +421,10 @@ button.lnk { font-size: inherit; line-height: inherit; }
 /* service pages: no labels above the headline / the work grid */
 .sv__head { margin-top: 0; }
 .sec--wide > .cards { grid-column: 1 / -1; }
+
+/* mobile: Motion design goes last in the landing list; the showreel runs edge to edge, zoomed in */
+@media (max-width: 767px) {
+  .picker__item[data-i="0"] { order: 9; }
+  .sv__reel { width: 100%; aspect-ratio: auto; height: 64vh; height: 64svh; }
+  .sv__reel video { object-fit: cover; }
+}

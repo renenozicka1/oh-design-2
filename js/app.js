@@ -592,7 +592,7 @@
                 ${work.length ? `<button type="button" class="lnk" data-to="work">${ln(t(UI.seeWork))}<span class="ul" data-gl="box"></span></button>` : ''}
               </div>
             </div>
-            ${s.beta ? `<div class="sv__beta lbl" data-rv>${ln(t(UI.beta))}</div>` : ''}
+            ${s.beta ? `<div class="sv__beta kicker" data-rv>${ln(t(UI.beta))}</div>` : ''}
           </header>
 
           ${work.length ? `
@@ -608,19 +608,18 @@
 
           <section class="sec">
             <div class="lbl" data-rv>${ln(t(UI.youGet))}</div>
-            <ol class="get">${s.get.map((g, i) => `<li data-rv><span class="get__n">${ln(pad2(i + 1))}</span><span class="get__t">${ln(t(g))}</span><span class="get__line" data-gl="box"></span></li>`).join('')}</ol>
+            <ol class="get">${s.get.map((g, i) => `<li data-rv><span class="get__t">${ln(t(g))}</span></li>`).join('')}</ol>
           </section>
 
           <section class="sec">
             <div class="lbl" data-rv>${ln(t(UI.how))}</div>
-            <ol class="steps">${OH.STEPS.map((st, i) => `<li class="step" data-rv><span class="step__line" data-gl="box"></span><span class="step__n">${ln(pad2(i + 1))}</span><h3 class="step__t">${ln(t(st.t))}</h3><p class="step__d" data-split>${esc(t(st.d))}</p></li>`).join('')}</ol>
+            <ol class="steps">${OH.STEPS.map((st, i) => `<li class="step" data-rv><h3 class="step__t">${ln(t(st.t))}</h3><p class="step__d" data-split>${esc(t(st.d))}</p></li>`).join('')}</ol>
           </section>
 
           <section class="sec">
             <div class="lbl" data-rv>${ln(t(UI.pricing))}</div>
             <div class="prices">${s.price.map((p) => `
               <div class="price" data-rv>
-                <span class="price__line" data-gl="box"></span>
                 <div class="lbl">${ln(t(p.name))}</div>
                 <div class="price__v">${ln(t(p.value))}</div>
                 <p class="price__note" data-split>${esc(t(p.note))}</p>
@@ -630,7 +629,7 @@
 
           <section class="sec">
             <div class="lbl" data-rv>${ln(t(UI.why))}</div>
-            <ul class="why">${OH.STUDIO.why.map((w, i) => `<li data-rv><span class="get__n">${ln(pad2(i + 1))}</span><p data-split>${esc(t(w))}</p></li>`).join('')}</ul>
+            <ul class="why">${OH.STUDIO.why.map((w, i) => `<li data-rv><p data-split>${esc(t(w))}</p></li>`).join('')}</ul>
           </section>
 
           <section class="sec">
@@ -654,7 +653,7 @@
           </section>
 
           <section class="sv__other">
-            <div class="lbl al-c" data-rv>${ln(t(UI.other))}</div>
+            <h2 class="sv__otherh al-c" data-rv>${ln(t(UI.other))}</h2>
             <div class="sv__others" data-rv>${others.map((c) => `<a href="#/s/${c.slug}" class="lnk">${ln(t(c.label))}<span class="ul" data-gl="box"></span></a>`).join('')}</div>
           </section>
         </article>`;
@@ -704,12 +703,12 @@
           ${gallery(p.shots.slice(half), true)}
 
           <section class="pj__cta">
-            <div class="lbl al-c" data-rv>${ln(t(UI.similar))}</div>
+            <div class="kicker al-c" data-rv>${ln(t(UI.similar))}</div>
             <div class="al-c" data-rv>${btn(t(UI.bookCall), `data-go="#/s/${backCat(p)}"`)}</div>
           </section>
 
           <a class="pj__next" href="#/work/${next.slug}" data-cursor="${esc(t(UI.next))}">
-            <div class="lbl al-c" data-rv>${ln(t(UI.next))}</div>
+            <div class="kicker al-c" data-rv>${ln(t(UI.next))}</div>
             <figure class="pj__next-thumb from-b" data-rv-media data-gl-clip><div class="m-in"><img data-gl="img" src="${next.thumb}" alt=""></div></figure>
             <div class="pj__next-title al-c" data-rv data-fit>${next.title.map((x) => ln(x)).join('')}</div>
           </a>
@@ -745,14 +744,14 @@
           </section>
           <section class="sec">
             <div class="lbl" data-rv>${ln(t(UI.whatWeDo))}</div>
-            <ul class="svc" data-rv>${OH.CATEGORIES.map((c) => `<li><a href="#/s/${c.slug}">${ln(t(c.label))}</a></li>`).join('')}</ul>
+            <ul class="svc" data-rv>${OH.CATEGORIES.map((c) => `<li><a class="lnk" href="#/s/${c.slug}">${ln(t(c.label))}<span class="ul" data-gl="box"></span></a></li>`).join('')}</ul>
           </section>
           <section class="sec">
             <div class="lbl" data-rv>${ln(t(UI.team))}</div>
             ${teamBlock()}
           </section>
           <a class="pj__next" href="#/talk" data-cursor="${esc(t(UI.sayHi))}">
-            <div class="lbl al-c" data-rv>${ln(t(UI.haveProject))}</div>
+            <div class="kicker al-c" data-rv>${ln(t(UI.haveProject))}</div>
             <div class="pj__next-title al-c" data-rv data-fit>${ln(t(UI.talk))}</div>
           </a>
         </article>`;

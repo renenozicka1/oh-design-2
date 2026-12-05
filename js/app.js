@@ -938,6 +938,7 @@
   /* ---------- frame loop ---------- */
   let last = now();
   let footOff = false;
+  let barClear = false;
   function frame(n) {
     const dt = Math.min((n - last) / 1000, 0.1);
     last = n;
@@ -949,6 +950,12 @@
         GL.axis.v = 0;
       }
       if (pg.tick) pg.tick(dt);
+      const reel = current.name === 'service' ? $('.sv__reel', pg.el) : null;
+      const clear = !!reel && reel.getBoundingClientRect().bottom > (parseFloat(getComputedStyle(root).getPropertyValue('--navh')) || 0);
+      if (clear !== barClear) {
+        barClear = clear;
+        root.classList.toggle('bar-clear', clear);
+      }
       const off = !!pg.scroll && window.scrollY > 80;
       if (off !== footOff) {
         footOff = off;

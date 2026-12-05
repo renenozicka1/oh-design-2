@@ -406,7 +406,7 @@ button.lnk { font-size: inherit; line-height: inherit; }
 .brand.is-back { aspect-ratio: 96 / 104; width: clamp(24px, 2.6vw, 40px); }
 
 /* showreel at the top of every service page — edge to edge, under the top bar, sharp corners */
-.sv__reel { width: 100%; height: calc(100vh - var(--navh)); height: calc(100svh - var(--navh)); margin: var(--navh) 0 0; }
+.sv__reel { width: 100%; height: 100vh; height: 100svh; margin: 0; }
 .sv__reel video { object-fit: cover; }
 .sv--reel .sv__hero { padding-top: 14vh; }
 @media (max-width: 767px) { .sv--reel .sv__hero { padding-top: 10vh; } }
@@ -476,6 +476,9 @@ button.lnk { font-size: inherit; line-height: inherit; }
 /* ---------- top bar, FAQ, pricing band (2026-12-05) ---------- */
 :root { --navh: calc(var(--gut) * 2 + var(--mh0)); }
 .navbar { position: fixed; left: 0; right: 0; top: 0; height: var(--navh); z-index: 29; pointer-events: none; --box: var(--bg); background: var(--box); }
+/* over the showreel the bar is clear, so the video runs behind the logo; it turns beige once you scroll past */
+.navbar { transition: opacity .35s; }
+.bar-clear .navbar { opacity: 0; }
 .pj { padding-top: var(--navh); }
 .pj__mini { top: calc(var(--navh) + 1.2vh); }
 
@@ -496,3 +499,6 @@ button.lnk { font-size: inherit; line-height: inherit; }
 .sec--price > :not(.sec__bg) { position: relative; }
 .sec--price + .sec { padding-top: 18vh; }
 .get__t { display: block; }
+
+/* pricing band: the background is absolutely placed, so it must not take a grid area (that would shrink it to the content columns) */
+.sec--price > .sec__bg { grid-column: auto !important; grid-row: auto !important; }

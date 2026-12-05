@@ -66,8 +66,8 @@ body {
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 img, video { display: block; max-width: none; }
-h1, h2, h3, p, figure, ul { margin: 0; padding: 0; }
-ul { list-style: none; }
+h1, h2, h3, p, figure, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* ---------- GL surface ---------- */
@@ -404,3 +404,101 @@ button.lnk { font-size: inherit; line-height: inherit; }
 
 /* back arrow in place of the mark on project pages */
 .brand.is-back { aspect-ratio: 96 / 104; width: clamp(24px, 2.6vw, 40px); }
+
+/* showreel at the top of every service page — edge to edge, under the top bar, sharp corners */
+.sv__reel { width: 100%; height: 100vh; height: 100svh; margin: 0; }
+.sv__reel video { object-fit: cover; }
+.sv--reel .sv__hero { padding-top: 14vh; }
+@media (max-width: 767px) { .sv--reel .sv__hero { padding-top: 10vh; } }
+/* service pages: no labels above the headline / the work grid */
+.sv__head { margin-top: 0; }
+.sec--wide > .cards { grid-column: 1 / -1; }
+
+/* mobile: Motion design goes last in the landing list; the showreel runs edge to edge, zoomed in */
+@media (max-width: 767px) {
+  .picker__item[data-i="0"] { order: 9; }
+  .sv__reel { height: 50vh; height: 50svh; }
+}
+
+/* =========================================================
+   Design pass (2026-11-24)
+   - section names are real headings (bold uppercase = titles only)
+   - no numbers / rule lines on plain lists (they looked clickable)
+   - hero headline in caps, buttons under the intro
+   - menu button square
+   ========================================================= */
+:root { --mw0: clamp(34px, 2.6vw, 42px); --mh0: clamp(34px, 2.6vw, 42px); --t-h2: clamp(28px, 3.1vw, 56px); }
+.menu__line { right: calc(var(--mw0) * .22); width: calc(var(--mw0) * .56); height: 2.5px; }
+.menu__line:nth-child(1) { top: calc(var(--mh0) / 2 - 5px); }
+.menu__line:nth-child(2) { top: calc(var(--mh0) / 2 + 2.5px); }
+
+.sec > .lbl {
+  grid-column: 1 / -1; margin-bottom: 6vh; padding-top: 0;
+  font-size: var(--t-h2); font-weight: 700; line-height: .95; letter-spacing: -.02em;
+}
+.sec > :not(.lbl):not(.lead):not(.col) { grid-column: 1 / -1; }
+.sec > .lead, .sec > .col { grid-column: 1 / 10; }
+.sec { padding-top: 22vh; }
+
+.kicker { font-size: var(--t-md); line-height: 1.15; letter-spacing: -.01em; }
+.pj__next .kicker, .pj__cta .kicker { margin-bottom: 1.1em; }
+
+.sv__head { margin-top: 0; max-width: none; font-size: clamp(36px, 5.6vw, 108px); line-height: .9; letter-spacing: -.03em; text-transform: uppercase; }
+.sv__row { display: block; margin-top: 6vh; }
+.sv__intro { max-width: 34em; }
+.sv__ctas { justify-content: flex-start; margin-top: 4.5vh; }
+.sv__beta { margin-top: 4vh; }
+
+.get { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gut); }
+.get li { padding: .35em 0; }
+.step { padding-top: 0; }
+.step__t { margin-top: 0; }
+.price { padding-top: 0; }
+.why { row-gap: 4vh; }
+
+.mem__role { font-family: var(--sans); font-style: normal; }
+.svc { font-size: var(--t-md); font-weight: 400; line-height: 1.25; letter-spacing: -.01em; text-transform: none; }
+.svc li { margin-bottom: .15em; }
+.sv__ctah { text-transform: uppercase; line-height: .92; }
+
+.sv__other { padding-top: 22vh; }
+.sv__otherh { font-size: var(--t-h2); font-weight: 700; line-height: .95; letter-spacing: -.02em; text-transform: uppercase; }
+.sv__others { margin-top: 1.6em; gap: .25em 1.4em; font-size: var(--t-pick); font-weight: 400; line-height: 1.2; letter-spacing: 0; }
+
+@media (max-width: 767px) {
+  .sec > .lbl { margin-bottom: 4vh; }
+  .get { grid-template-columns: 1fr; }
+  .sv__others { flex-direction: column; align-items: center; }
+}
+.step__d { font-size: var(--t-sm); line-height: 1.28; }
+.step__t { font-size: clamp(22px, 2vw, 36px); }
+
+/* ---------- top bar, FAQ, pricing band (2026-12-05) ---------- */
+:root { --navh: calc(var(--gut) * 2 + var(--mh0)); }
+.navbar { position: fixed; left: 0; right: 0; top: 0; height: var(--navh); z-index: 29; pointer-events: none; --box: var(--bg); background: var(--box); }
+/* over the showreel the bar is clear, so the video runs behind the logo; it turns beige once you scroll past */
+.navbar { transition: opacity .35s; }
+.bar-clear .navbar { opacity: 0; }
+.pj { padding-top: var(--navh); }
+.pj__mini { top: calc(var(--navh) + 1.2vh); }
+
+.faq__i { display: block; padding: 1.3em 3em 1.4em 0; cursor: pointer; outline: none; }
+.faq__i:focus-visible dt { text-decoration: underline; }
+.faq dt { font-size: var(--t-md); line-height: 1.15; }
+.faq__pm { position: absolute; right: 0; top: 1.55em; width: 18px; height: 18px; }
+.faq__pm span { position: absolute; left: 0; top: 8px; width: 18px; height: 2px; --box: var(--accent); background: var(--box); transition: transform .45s var(--ease); }
+.faq__pm span:last-child { left: 8px; top: 0; width: 2px; height: 18px; }
+.faq__i.is-open .faq__pm span:last-child { transform: scaleY(0); }
+.faq__a { display: grid; grid-template-rows: 0fr; margin: 0; transition: grid-template-rows .6s var(--ease); }
+.faq__i.is-open .faq__a { grid-template-rows: 1fr; }
+.faq__ai { overflow: hidden; min-height: 0; }
+.faq__ai p { padding-top: .8em; max-width: 46em; font-size: var(--t-sm); line-height: 1.3; }
+
+.sec--price { position: relative; margin-top: 22vh; padding: 14vh var(--gut) 16vh; color: var(--bg); }
+.sec__bg { position: absolute; inset: 0; --box: var(--accent); background: var(--box); }
+.sec--price > :not(.sec__bg) { position: relative; }
+.sec--price + .sec { padding-top: 18vh; }
+.get__t { display: block; }
+
+/* pricing band: the background is absolutely placed, so it must not take a grid area (that would shrink it to the content columns) */
+.sec--price > .sec__bg { grid-column: auto !important; grid-row: auto !important; }

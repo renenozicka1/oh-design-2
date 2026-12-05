@@ -139,7 +139,7 @@
       this.el.style.transform = `translate3d(${this.x}px,${this.y}px,0)`;
       this.lab.style.transform = `translate3d(${(this.lx - this.x).toFixed(1)}px,${(this.ly - this.y).toFixed(1)}px,0)`;
       let alt = false;
-      const els = [menu.open ? menu.box : null, ...$$('.btn', current ? pages[current.name].el : document)];
+      const els = [menu.open ? menu.box : null, ...$$('.sec__bg', current ? pages[current.name].el : document), ...$$('.btn', current ? pages[current.name].el : document)];
       for (const el of els) {
         if (!el) continue;
         const r = el.getBoundingClientRect();
@@ -555,6 +555,7 @@
     },
     tick() {
       revealTick();
+      clipFields(this.el);
     }
   };
 
@@ -563,18 +564,22 @@
      ========================================================= */
   const service = Object.assign({}, scrollPage, {
     el: $('[data-page="service"]'),
+    layout() {
+      scrollPage.layout.call(this);
+    },
     render(route) {
       const cat = route.cat;
       const s = SV[cat];
+      const reel = s.reel || OH.REEL;
       const label = t(CATS[cat].label);
       const n = OH.CATEGORIES.findIndex((c) => c.slug === cat) + 1;
       const work = inCat(cat);
       const others = OH.CATEGORIES.filter((c) => c.slug !== cat);
       this.el.setAttribute('aria-label', label);
       this.el.innerHTML = `
-        <article class="sv">
+        <article class="sv sv--reel">
+          <figure class="sv__reel from-b" data-rv-media data-gl-clip><div class="m-in"><video data-gl="video" src="${reel.src}" poster="${reel.poster}" muted loop playsinline autoplay preload="auto" aria-label="oh design showreel"></video></div></figure>
           <header class="sv__hero">
-            <div class="lbl" data-rv>${ln('(' + pad2(n) + ') ' + label)}</div>
             <h1 class="sv__head" data-split data-rv>${esc(t(s.head))}</h1>
             <div class="sv__row">
               <p class="sv__intro" data-split data-rv>${esc(t(s.intro))}</p>
@@ -583,12 +588,11 @@
                 ${work.length ? `<button type="button" class="lnk" data-to="work">${ln(t(UI.seeWork))}<span class="ul" data-gl="box"></span></button>` : ''}
               </div>
             </div>
-            ${s.beta ? `<div class="sv__beta lbl" data-rv>${ln(t(UI.beta))}</div>` : ''}
+            ${s.beta ? `<p class="sv__beta kicker" data-split data-rv>${esc(t(UI.beta))}</p>` : ''}
           </header>
 
           ${work.length ? `
           <section class="sec sec--wide" data-anchor="work">
-            <div class="lbl" data-rv>${ln(t(UI.selected) + ' (' + pad2(work.length) + ')')}</div>
             <div class="cards">
               ${work.map((p, i) => `
               <a class="card" href="#/work/${p.slug}" data-cursor="${esc(t(UI.view))}">
@@ -600,19 +604,19 @@
 
           <section class="sec">
             <div class="lbl" data-rv>${ln(t(UI.youGet))}</div>
-            <ol class="get">${s.get.map((g, i) => `<li data-rv><span class="get__n">${ln(pad2(i + 1))}</span><span class="get__t">${ln(t(g))}</span><span class="get__line" data-gl="box"></span></li>`).join('')}</ol>
+            <ol class="get">${s.get.map((g, i) => `<li data-rv><span class="get__t" data-split>${esc(t(g))}</span></li>`).join('')}</ol>
           </section>
 
           <section class="sec">
             <div class="lbl" data-rv>${ln(t(UI.how))}</div>
-            <ol class="steps">${OH.STEPS.map((st, i) => `<li class="step" data-rv><span class="step__line" data-gl="box"></span><span class="step__n">${ln(pad2(i + 1))}</span><h3 class="step__t">${ln(t(st.t))}</h3><p class="step__d" data-split>${esc(t(st.d))}</p></li>`).join('')}</ol>
+            <ol class="steps">${OH.STEPS.map((st, i) => `<li class="step" data-rv><h3 class="step__t">${ln(t(st.t))}</h3><p class="step__d" data-split>${esc(t(st.d))}</p></li>`).join('')}</ol>
           </section>
 
-          <section class="sec">
+          <section class="sec sec--price">
+            <div class="sec__bg" data-gl="box"></div>
             <div class="lbl" data-rv>${ln(t(UI.pricing))}</div>
             <div class="prices">${s.price.map((p) => `
               <div class="price" data-rv>
-                <span class="price__line" data-gl="box"></span>
                 <div class="lbl">${ln(t(p.name))}</div>
                 <div class="price__v">${ln(t(p.value))}</div>
                 <p class="price__note" data-split>${esc(t(p.note))}</p>
@@ -622,7 +626,7 @@
 
           <section class="sec">
             <div class="lbl" data-rv>${ln(t(UI.why))}</div>
-            <ul class="why">${OH.STUDIO.why.map((w, i) => `<li data-rv><span class="get__n">${ln(pad2(i + 1))}</span><p data-split>${esc(t(w))}</p></li>`).join('')}</ul>
+            <ul class="why">${OH.STUDIO.why.map((w, i) => `<li data-rv><p data-split>${esc(t(w))}</p></li>`).join('')}</ul>
           </section>
 
           <section class="sec">
@@ -632,7 +636,7 @@
 
           <section class="sec">
             <div class="lbl" data-rv>${ln(t(UI.faq))}</div>
-            <dl class="faq">${s.faq.map((f) => `<div class="faq__i" data-rv><span class="faq__line" data-gl="box"></span><dt data-split>${esc(t(f.q))}</dt><dd data-split>${esc(t(f.a))}</dd></div>`).join('')}</dl>
+            <dl class="faq">${s.faq.map((f) => `<div class="faq__i" data-rv tabindex="0"><span class="faq__line" data-gl="box"></span><dt data-split>${esc(t(f.q))}</dt><span class="faq__pm" aria-hidden="true"><span data-gl="box"></span><span data-gl="box"></span></span><dd class="faq__a"><div class="faq__ai"><p data-split>${esc(t(f.a))}</p></div></dd></div>`).join('')}</dl>
           </section>
 
           <section class="sec" data-anchor="contact">
@@ -646,7 +650,7 @@
           </section>
 
           <section class="sv__other">
-            <div class="lbl al-c" data-rv>${ln(t(UI.other))}</div>
+            <h2 class="sv__otherh al-c" data-split data-rv>${esc(t(UI.other))}</h2>
             <div class="sv__others" data-rv>${others.map((c) => `<a href="#/s/${c.slug}" class="lnk">${ln(t(c.label))}<span class="ul" data-gl="box"></span></a>`).join('')}</div>
           </section>
         </article>`;
@@ -672,7 +676,7 @@
           <header class="pj__hero from-b" data-rv-media data-gl-clip><div class="m-in"><img data-gl="img" src="${p.hero}" alt="${esc(p.title.join(' '))}"></div></header>
           <h1 class="pj__title al-c" data-rv data-fit>${p.title.map((x) => ln(x)).join('')}</h1>
           <div class="pj__kind lbl al-c" data-rv>${ln(t(p.kind))}</div>
-          <div class="pj__mini al-c" aria-hidden="true">${ln(p.title.join(' '))}<div class="lbl">${ln(t(p.kind))}</div></div>
+          <div class="pj__mini al-c" aria-hidden="true" data-gl-z="6">${ln(p.title.join(' '))}<div class="lbl">${ln(t(p.kind))}</div></div>
 
           <section class="sec">
             <div class="lbl" data-rv>${ln(t(UI.description))}</div>
@@ -696,12 +700,12 @@
           ${gallery(p.shots.slice(half), true)}
 
           <section class="pj__cta">
-            <div class="lbl al-c" data-rv>${ln(t(UI.similar))}</div>
+            <div class="kicker al-c" data-rv>${ln(t(UI.similar))}</div>
             <div class="al-c" data-rv>${btn(t(UI.bookCall), `data-go="#/s/${backCat(p)}"`)}</div>
           </section>
 
           <a class="pj__next" href="#/work/${next.slug}" data-cursor="${esc(t(UI.next))}">
-            <div class="lbl al-c" data-rv>${ln(t(UI.next))}</div>
+            <div class="kicker al-c" data-rv>${ln(t(UI.next))}</div>
             <figure class="pj__next-thumb from-b" data-rv-media data-gl-clip><div class="m-in"><img data-gl="img" src="${next.thumb}" alt=""></div></figure>
             <div class="pj__next-title al-c" data-rv data-fit>${next.title.map((x) => ln(x)).join('')}</div>
           </a>
@@ -715,6 +719,33 @@
       this.mini.classList.toggle('is-in', this.title.getBoundingClientRect().bottom < 0);
     }
   });
+  /* FAQ: an answer opens when the pointer reaches its question (and stays open), tap / Enter toggles */
+  document.addEventListener('pointerover', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    const i = e.target.closest && e.target.closest('.faq__i');
+    if (i) i.classList.add('is-open');
+  });
+  document.addEventListener('click', (e) => {
+    const i = e.target.closest('.faq__i');
+    if (i && e.pointerType !== 'mouse') i.classList.toggle('is-open');
+  });
+  document.addEventListener('keydown', (e) => {
+    const i = e.target.closest && e.target.closest('.faq__i');
+    if (i && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      i.classList.toggle('is-open');
+    }
+  });
+
+  /* form fields sit above the GL canvas: clip them where they slide under the top bar */
+  function clipFields(page) {
+    const bar = parseFloat(getComputedStyle(root).getPropertyValue('--navh')) || 0;
+    $$('.field input, .field textarea, .form__ok', page).forEach((el) => {
+      const cut = bar - el.getBoundingClientRect().top;
+      el.style.clipPath = cut > 0 ? `inset(${cut.toFixed(1)}px 0 0 0)` : '';
+    });
+  }
+
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-go]');
     if (b) location.hash = b.dataset.go;
@@ -737,14 +768,14 @@
           </section>
           <section class="sec">
             <div class="lbl" data-rv>${ln(t(UI.whatWeDo))}</div>
-            <ul class="svc" data-rv>${OH.CATEGORIES.map((c) => `<li><a href="#/s/${c.slug}">${ln(t(c.label))}</a></li>`).join('')}</ul>
+            <ul class="svc" data-rv>${OH.CATEGORIES.map((c) => `<li><a class="lnk" href="#/s/${c.slug}">${ln(t(c.label))}<span class="ul" data-gl="box"></span></a></li>`).join('')}</ul>
           </section>
           <section class="sec">
             <div class="lbl" data-rv>${ln(t(UI.team))}</div>
             ${teamBlock()}
           </section>
           <a class="pj__next" href="#/talk" data-cursor="${esc(t(UI.sayHi))}">
-            <div class="lbl al-c" data-rv>${ln(t(UI.haveProject))}</div>
+            <div class="kicker al-c" data-rv>${ln(t(UI.haveProject))}</div>
             <div class="pj__next-title al-c" data-rv data-fit>${ln(t(UI.talk))}</div>
           </a>
         </article>`;
@@ -907,6 +938,7 @@
   /* ---------- frame loop ---------- */
   let last = now();
   let footOff = false;
+  let barClear = false;
   function frame(n) {
     const dt = Math.min((n - last) / 1000, 0.1);
     last = n;
@@ -918,6 +950,12 @@
         GL.axis.v = 0;
       }
       if (pg.tick) pg.tick(dt);
+      const reel = current.name === 'service' ? $('.sv__reel', pg.el) : null;
+      const clear = !!reel && reel.getBoundingClientRect().bottom > (parseFloat(getComputedStyle(root).getPropertyValue('--navh')) || 0);
+      if (clear !== barClear) {
+        barClear = clear;
+        root.classList.toggle('bar-clear', clear);
+      }
       const off = !!pg.scroll && window.scrollY > 80;
       if (off !== footOff) {
         footOff = off;

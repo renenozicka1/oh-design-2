@@ -43,6 +43,7 @@ uniform float uAlpha;
 uniform vec4 uColA;
 uniform vec4 uColB;
 uniform vec4 uInv;
+uniform float uFeather;
 out vec4 outColor;
 
 float sdBox(vec2 p, vec2 b, float r) {
@@ -71,6 +72,12 @@ void main() {
     vec2 h = uSize * 0.5;
     float d = sdBox(vLocal * uSize - h, h, min(uRadius, min(h.x, h.y)));
     c = vec4(col.rgb, 1.0) * col.a * clamp(0.5 - d, 0.0, 1.0);
+  }
+  if (uFeather > 0.0) {
+    /* soft edges + corners: fade into the page over uFeather px inside the clip box */
+    vec2 fh = uClip.zw * 0.5;
+    float fd = sdBox(vPix - uClip.xy - fh, fh, uFeather);
+    c *= smoothstep(0.0, uFeather, -fd);
   }
   outColor = c * uAlpha * cov;
 }`;
@@ -278,6 +285,8 @@ void main() {
     }
     const iv = el.closest('[data-gl-inv]');
     u.inv = iv ? iv.dataset.glInv : 'page';
+    const fe = el.closest('[data-gl-feather]');
+    u.feather = fe ? parseFloat(fe.dataset.glFeather) || 0 : 0;
     const z = el.closest('[data-gl-z]');
     u.z = z ? +z.dataset.glZ : 0;
     u.fit = cs.objectFit;
@@ -610,6 +619,7 @@ void main() {
       gl.uniform1i(u.uMode, mode);
       gl.uniform4f(u.uUv, u0, v0, uw, vh);
       gl.uniform1f(u.uAlpha, alpha);
+      gl.uniform1f(u.uFeather, un.feather ? un.feather * Math.min(x1 - x0, y1 - y0) : 0);
       gl.uniform4fv(u.uColA, cA);
       gl.uniform4fv(u.uColB, un.colB);
       const iv = mode === 1 ? inv[un.inv] : null;
@@ -667,7 +677,7 @@ void main() {
         gl = null;
       }
       if (!gl) return false;
-      pPlane = program(VS_PLANE, FS_PLANE, ['uRes', 'uRect', 'uTex', 'uMode', 'uUv', 'uClip', 'uClipR', 'uSize', 'uRadius', 'uAlpha', 'uColA', 'uColB', 'uInv']);
+      pPlane = program(VS_PLANE, FS_PLANE, ['uRes', 'uRect', 'uTex', 'uMode', 'uUv', 'uClip', 'uClipR', 'uSize', 'uRadius', 'uAlpha', 'uColA', 'uColB', 'uInv', 'uFeather']);
       pPost = program(VS_POST, FS_POST, ['uRes', 'uTex', 'uPointer', 'uRadius', 'uStrength', 'uCurve', 'uCurveX', 'uEdge', 'uPulse', 'uPulseRadius', 'uPulseWidth', 'uPulseAmp']);
       if (!pPlane || !pPost) {
         gl = null;

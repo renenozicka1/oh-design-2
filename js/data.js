@@ -140,6 +140,28 @@ OH.SERVICES = {
   }
 };
 
+/* showreel at the top of every service page (muted, looping, edge to edge).
+   For now one reel for all of them — give a service its own `reel` to override. */
+OH.REEL = { src: 'img/reel/reel.mp4', poster: 'img/reel/reel-poster.jpg' };
+
+/* two more questions per service (answers open on hover / tap) */
+OH.SERVICES['brand-identity'].faq.push(
+  { q: { en: 'How long does a brand identity take?', cs: 'Jak dlouho tvorba identity trvá?' }, a: { en: 'It depends on the scope — we agree on the timeline after the first call.', cs: 'Záleží na rozsahu — termín domluvíme po prvním hovoru.' } },
+  { q: { en: 'Will I get all the files?', cs: 'Dostanu všechny soubory?' }, a: { en: 'Yes. At the end you get the logo and all brand materials in formats for print and web.', cs: 'Ano. Na konci dostanete logo i všechny podklady značky ve formátech pro tisk i web.' } }
+);
+OH.SERVICES['web-design'].faq.push(
+  { q: { en: 'Do I need finished texts and photos?', cs: 'Musím mít hotové texty a fotky?' }, a: { en: 'No. We can help with the copy and take the photos the website needs.', cs: 'Nemusíte. Pomůžeme s texty a nafotíme, co bude web potřebovat.' } },
+  { q: { en: 'Will the website work on phones?', cs: 'Bude web fungovat i na mobilu?' }, a: { en: 'Yes, every website we build works on phones, tablets and desktops.', cs: 'Ano, každý web stavíme tak, aby fungoval na mobilu, tabletu i počítači.' } }
+);
+OH.SERVICES['motion-design'].faq.push(
+  { q: { en: 'How long can the video be?', cs: 'Jak dlouhé může video být?' }, a: { en: 'From a short logo animation to a longer video — we agree on the length based on where it will be used.', cs: 'Od krátké animace loga po delší video — délku domluvíme podle toho, kde se bude video používat.' } },
+  { q: { en: 'Do you handle music and sound?', cs: 'Postaráte se i o hudbu a zvuk?' }, a: { en: 'We can — we agree whether to use your music or pick something new.', cs: 'Můžeme — domluvíme se, jestli použijeme vaši hudbu, nebo vybereme novou.' } }
+);
+OH.SERVICES['onesto-beta'].faq.push(
+  { q: { en: 'How much does Onesto cost?', cs: 'Kolik Onesto stojí?' }, a: { en: 'We set the price individually for your website. Write to us and we will prepare an offer.', cs: 'Cenu stanovíme individuálně podle vašeho webu. Napište nám a připravíme nabídku.' } },
+  { q: { en: 'Do I need technical skills?', cs: 'Potřebuji technické znalosti?' }, a: { en: 'No. We are building Onesto so that anyone who can write an e-mail can make changes.', cs: 'Ne. Onesto připravujeme tak, aby úpravy zvládl každý, kdo umí napsat e-mail.' } }
+);
+
 /* how working with us goes — shared by every service page */
 OH.STEPS = [
   { t: { en: 'Call', cs: 'Hovor' }, d: { en: 'A free 30-minute call. You tell us what you need, we ask the right questions.', cs: 'Nezávazný 30minutový hovor. Řeknete nám, co potřebujete, my se doptáme na to důležité.' } },

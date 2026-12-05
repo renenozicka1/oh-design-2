@@ -405,19 +405,11 @@ button.lnk { font-size: inherit; line-height: inherit; }
 /* back arrow in place of the mark on project pages */
 .brand.is-back { aspect-ratio: 96 / 104; width: clamp(24px, 2.6vw, 40px); }
 
-/* showreel at the top of a service page — fills most of the first screen */
-.sv__reel {
-  --top: calc(var(--gut) + var(--mh0) + 2.2vh);
-  width: min(calc(100% - 2 * var(--gut)), calc((100vh - var(--top) - 7vh) * 16 / 9));
-  aspect-ratio: 16 / 9; margin: var(--top) auto 0;
-}
+/* showreel at the top of every service page — edge to edge, under the top bar, sharp corners */
+.sv__reel { width: 100%; height: calc(100vh - var(--navh)); height: calc(100svh - var(--navh)); margin: var(--navh) 0 0; }
+.sv__reel video { object-fit: cover; }
 .sv--reel .sv__hero { padding-top: 14vh; }
-@media (max-width: 767px) { .sv__reel { width: calc(100% - 2 * var(--gut)); } .sv--reel .sv__hero { padding-top: 10vh; } }
-/* no-GL fallback for the soft reel edges */
-.no-gl .sv__reel .m-in { /* desktop only, see the media query below */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
-}
+@media (max-width: 767px) { .sv--reel .sv__hero { padding-top: 10vh; } }
 /* service pages: no labels above the headline / the work grid */
 .sv__head { margin-top: 0; }
 .sec--wide > .cards { grid-column: 1 / -1; }
@@ -425,10 +417,8 @@ button.lnk { font-size: inherit; line-height: inherit; }
 /* mobile: Motion design goes last in the landing list; the showreel runs edge to edge, zoomed in */
 @media (max-width: 767px) {
   .picker__item[data-i="0"] { order: 9; }
-  .sv__reel { width: 100%; aspect-ratio: auto; height: 50vh; height: 50svh; }
-  .sv__reel video { object-fit: cover; }
+  .sv__reel { height: 50vh; height: 50svh; }
 }
-@media (max-width: 767px) { .no-gl .sv__reel .m-in { -webkit-mask-image: none; mask-image: none; } }
 
 /* =========================================================
    Design pass (2026-11-24)
@@ -482,3 +472,27 @@ button.lnk { font-size: inherit; line-height: inherit; }
 }
 .step__d { font-size: var(--t-sm); line-height: 1.28; }
 .step__t { font-size: clamp(22px, 2vw, 36px); }
+
+/* ---------- top bar, FAQ, pricing band (2026-12-05) ---------- */
+:root { --navh: calc(var(--gut) * 2 + var(--mh0)); }
+.navbar { position: fixed; left: 0; right: 0; top: 0; height: var(--navh); z-index: 29; pointer-events: none; --box: var(--bg); background: var(--box); }
+.pj { padding-top: var(--navh); }
+.pj__mini { top: calc(var(--navh) + 1.2vh); }
+
+.faq__i { display: block; padding: 1.3em 3em 1.4em 0; cursor: pointer; outline: none; }
+.faq__i:focus-visible dt { text-decoration: underline; }
+.faq dt { font-size: var(--t-md); line-height: 1.15; }
+.faq__pm { position: absolute; right: 0; top: 1.55em; width: 18px; height: 18px; }
+.faq__pm span { position: absolute; left: 0; top: 8px; width: 18px; height: 2px; --box: var(--accent); background: var(--box); transition: transform .45s var(--ease); }
+.faq__pm span:last-child { left: 8px; top: 0; width: 2px; height: 18px; }
+.faq__i.is-open .faq__pm span:last-child { transform: scaleY(0); }
+.faq__a { display: grid; grid-template-rows: 0fr; margin: 0; transition: grid-template-rows .6s var(--ease); }
+.faq__i.is-open .faq__a { grid-template-rows: 1fr; }
+.faq__ai { overflow: hidden; min-height: 0; }
+.faq__ai p { padding-top: .8em; max-width: 46em; font-size: var(--t-sm); line-height: 1.3; }
+
+.sec--price { position: relative; margin-top: 22vh; padding: 14vh var(--gut) 16vh; color: var(--bg); }
+.sec__bg { position: absolute; inset: 0; --box: var(--accent); background: var(--box); }
+.sec--price > :not(.sec__bg) { position: relative; }
+.sec--price + .sec { padding-top: 18vh; }
+.get__t { display: block; }
